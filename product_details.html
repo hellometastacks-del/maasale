@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masale - Product Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Rozha+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .product-details-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding: 4rem 0;
+        }
+
+        @media (min-width: 768px) {
+            .product-details-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+                align-items: center;
+                /* Vertically align image and details */
+            }
+        }
+
+        .details-image-container {
+            background-color: transparent;
+            /* Or a light gray if preferred, but user asked for transparent images */
+            border-radius: 12px;
+            /* box-shadow: 0 4px 6px rgba(0,0,0,0.1); */
+            /* Removed box shadow for cleaner look with transparent images */
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .details-image-container img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .details-info-container {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .breadcrumb {
+            margin-bottom: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-red);
+            text-decoration: none;
+        }
+
+        .details-title {
+            font-family: 'Rozha One', serif;
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .details-price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .details-description {
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        .quantity-wrapper {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .quantity-label {
+            margin-right: 1rem;
+            font-weight: 600;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            background: #f5f5f5;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .quantity-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            border-left: 1px solid #ddd;
+            border-right: 1px solid #ddd;
+            font-family: inherit;
+            font-size: 1rem;
+            padding: 0.5rem 0;
+            outline: none;
+        }
+
+        /* Remove arrows from number input */
+        .quantity-input::-webkit-outer-spin-button,
+        .quantity-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .quantity-input {
+            appearance: none;
+            -moz-appearance: textfield;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-buy-now {
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            /* Rounded buttons */
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            flex: 1;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .btn-buy-now:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+        }
+
+        .btn-add-cart {
+            background-color: transparent;
+            color: var(--primary-red);
+            border: 2px solid var(--primary-red);
+            padding: 1rem 2rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            flex: 1;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--primary-red);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo" style="text-decoration: none; display: inline-block;">
+                <span class="hindi-text">मा</span><span class="english-text">Sale</span>
+            </a>
+            <nav>
+                <ul>
+                    <!-- Home link removed -->
+                    <li><a href="products.html">Products</a></li>
+
+                    <li><a href="#">About Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-secondary" id="header-cart-btn">Cart (0)</button>
+                <a href="products.html" class="btn-primary" style="text-decoration: none;">Shop Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header"
+            style="background-color: var(--primary-red); color: white; padding: 3rem 0; text-align: center; margin-bottom: 2rem;">
+            <div class="container">
+                <h1 style="font-size: 2.5rem; margin-bottom: 0;">Product Details</h1>
+            </div>
+        </div>
+
+        <div class="container">
+            <div id="product-content" class="product-details-container">
+                <!-- Content will be loaded dynamically -->
+                <p>Loading product details...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Masale. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script src="product_data.js"></script>
+    <script>
+        // Check for product ID in URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+
+        const product = getProductById(productId);
+        const container = document.getElementById('product-content');
+
+        let currentPrice = 0;
+        let currentWeight = '';
+
+        if (product) {
+            // Determine initial price and variants HTML
+            let variantsHtml = '';
+            let initialPriceDisplay = '';
+
+            if (product.variants) {
+                const sortedWeights = ["200g", "500g", "1kg", "2kg", "5kg"]; // Sort order
+                const availableWeights = Object.keys(product.variants).sort((a, b) => {
+                    return sortedWeights.indexOf(a) - sortedWeights.indexOf(b);
+                });
+
+                currentWeight = availableWeights[0];
+                currentPrice = product.variants[currentWeight];
+                initialPriceDisplay = `₹<span id="display-price">${currentPrice}</span>`;
+
+                let options = availableWeights.map(w => `<option value="${w}">${w}</option>`).join('');
+
+                variantsHtml = `
+                        <div class="quantity-wrapper" style="margin-bottom: 1rem;">
+                            <span class="quantity-label">Weight:</span>
+                            <select id="weight-select" class="quantity-input" style="width: auto; padding: 0.5rem;" onchange="updatePrice(this.value)">
+                                ${options}
+                            </select>
+                        </div>
+                    `;
+            } else {
+                // Fallback for old data if any
+                currentPrice = product.price;
+                initialPriceDisplay = `₹${currentPrice}`;
+            }
+
+            container.innerHTML = `
+                <div class="details-image-container">
+                    <img src="${product.imageSrc}" alt="${product.name}">
+                </div>
+                <div class="details-info-container">
+                    <div class="breadcrumb">
+                        <a href="index.html">Home</a> / <a href="products.html">Products</a> / ${product.name}
+                    </div>
+                    <h1 class="details-title">${product.name}</h1>
+                    <span class="details-price">${initialPriceDisplay}</span>
+                    <p class="details-description">${product.description}</p>
+                    
+                    ${variantsHtml}
+
+                    <div class="quantity-wrapper">
+                        <span class="quantity-label">Quantity:</span>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="decreaseQty()">-</button>
+                            <input type="number" id="qty-input" class="quantity-input" value="1" min="1" readonly>
+                            <button class="quantity-btn" onclick="increaseQty()">+</button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-buy-now" onclick="buyNow()">Buy Now</button>
+                        <button class="btn-add-cart" onclick="addToCartDetailed(this)">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+        } else {
+            container.innerHTML = '<h2>Product not found. <a href="products.html">Return to Products</a></h2>';
+        }
+
+        function updatePrice(weight) {
+            if (product.variants && product.variants[weight]) {
+                currentPrice = product.variants[weight];
+                currentWeight = weight;
+                document.getElementById('display-price').innerText = currentPrice;
+            }
+        }
+
+        // Quantity Logic
+        function increaseQty() {
+            const input = document.getElementById('qty-input');
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decreaseQty() {
+            const input = document.getElementById('qty-input');
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        // Add to Cart Logic for Details Page
+        function addToCartDetailed(btn) {
+            const qty = parseInt(document.getElementById('qty-input').value);
+            for (let i = 0; i < qty; i++) {
+                addToCart(product.id, product.name, currentPrice, product.imageSrc, currentWeight);
+            }
+            if (btn) showAddedFeedback(btn);
+        }
+
+        function buyNow() {
+            // Pass null for feedback since we are redirecting
+            addToCartDetailed(null);
+            window.location.href = 'cart.html';
+        }
+
+    </script>
+</body>
+
+</html>

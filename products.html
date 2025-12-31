@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masale - All Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Rozha+One&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .page-header {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo" style="text-decoration: none; display: inline-block;">
+                <span class="hindi-text">मा</span><span class="english-text">Sale</span>
+            </a>
+            <nav>
+                <ul>
+                    <!-- Home link removed -->
+                    <li><a href="products.html">Products</a></li>
+
+                    <li><a href="#">About Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-secondary">Cart (0)</button>
+                <a href="products.html" class="btn-primary" style="text-decoration: none;">Shop Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1>
+                    <span style="font-family: 'Rozha One', serif; color: white; display: inline-block;">मा</span><span
+                        style="font-family: 'Poppins', sans-serif; color: var(--primary-yellow); font-weight: 700;">Sale</span>
+                </h1>
+                <p
+                    style="font-size: 1.5rem; font-family: 'Rozha One', serif; color: rgba(255,255,255,0.9); letter-spacing: 1px; margin-bottom: 0;">
+                    माँ जैसा स्वाद</p>
+            </div>
+        </div>
+
+        <section class="products">
+            <div class="container">
+                <div class="product-grid" id="products-container">
+                    <!-- Products loaded via JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Masale. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="product_data.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        const container = document.getElementById('products-container');
+
+        // Initial rendering
+        // Use global 'products' object from product_data.js
+        if (products) {
+            Object.values(products).forEach(product => {
+                let priceDisplay = '';
+                let buttonAction = '';
+
+                if (product.variants) {
+                    const prices = Object.values(product.variants);
+                    const minPrice = Math.min(...prices);
+                    priceDisplay = `Starting from ₹${minPrice}`;
+                    buttonAction = `<a href="product_details.html?id=${product.id}" class="btn-outline" style="display:inline-block; text-align:center; text-decoration:none;">View Options</a>`;
+                } else {
+                    priceDisplay = `₹${product.price}`;
+                    buttonAction = `<button class="btn-outline" onclick="addToCart('${product.id}', '${product.name}', ${product.price}, '${product.imageSrc}'); showAddedFeedback(this)">Add to Cart</button>`;
+                }
+
+                const card = document.createElement('div');
+                card.classList.add('product-card');
+                card.innerHTML = `
+                        <a href="product_details.html?id=${product.id}" style="text-decoration: none; color: inherit;">
+                            <img src="${product.imageSrc}" alt="${product.name}" class="product-image"
+                                style="object-fit: contain; width: 100%; height: 200px; background: transparent;">
+                            <h3>${product.name}</h3>
+                        </a>
+                        <p>${priceDisplay}</p>
+                        ${buttonAction}
+                `;
+                container.appendChild(card);
+            });
+        }
+    </script>
+</body>
+
+</html>
